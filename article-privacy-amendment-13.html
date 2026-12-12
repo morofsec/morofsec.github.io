@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תיקון 13 לחוק הגנת הפרטיות — מה עורכי דין ועסקים צריכים לדעת | MorOfSec</title>
+<meta name="description" content="תיקון 13 לחוק הגנת הפרטיות נכנס לתוקף באוגוסט 2025: מידע בעל רגישות מיוחדת, ממונה פרטיות, קנסות ודיווח על אירוע אבטחה. מדריך לעורכי דין ולעסקים קטנים. מאת אופיר שמשון, MorOfSec">
+<meta name="keywords" content="תיקון 13, חוק הגנת הפרטיות, ממונה הגנת הפרטיות, מידע בעל רגישות מיוחדת, עורכי דין, אבטחת מידע, אירוע אבטחה חמור">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://morofsec.com/article-privacy-amendment-13.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#f0f4f8;--bg2:#e8edf3;--white:#fff;--heading:#0a1e2e;--text:#1a3040;--muted:#2d5068;--cyan:#005f8a;--teal:#00886a;--border:#d0dce8;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:18px 0;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);background:rgba(240,244,248,0.95);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 40px;}
+.nav-logo{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--heading);letter-spacing:2px;display:flex;align-items:center;gap:10px;}
+.nav-logo img{width:36px;height:36px;object-fit:cover;border-radius:50%;border:2px solid var(--cyan);}
+.nav-logo span{color:var(--cyan);}
+.nav-logo .lw{font-style:normal;}
+.nav-back{display:flex;align-items:center;gap:8px;color:var(--cyan);font-weight:600;font-size:0.9rem;}
+.nav-back:hover{text-decoration:underline;}
+.nav-actions{display:flex;align-items:center;gap:20px;}
+.nav-contact{background:var(--cyan);color:#fff !important;padding:8px 18px;border-radius:4px;font-weight:700;font-size:0.85rem;white-space:nowrap;}
+.nav-contact:hover{background:#003f5e;}
+.nav-back{white-space:nowrap;}
+@media(max-width:600px){.nav-actions{gap:12px;}.nav-back{font-size:0.78rem;}.nav-contact{padding:7px 12px;font-size:0.78rem;}.nav-logo{font-size:1.05rem;letter-spacing:1px;gap:8px;}}
+.container{max-width:860px;margin:0 auto;padding:0 40px;}
+
+/* HERO */
+.article-hero{padding:110px 0 50px;background:linear-gradient(135deg,#0a1e2e,#1a3a52);color:#fff;text-align:center;}
+.article-tag{display:inline-block;background:rgba(0,95,138,0.4);color:#7dd3f8;font-size:0.72rem;font-weight:700;letter-spacing:3px;padding:5px 14px;border-radius:20px;font-family:'Orbitron',monospace;text-transform:uppercase;margin-bottom:20px;}
+.article-hero h1{font-family:'Orbitron',monospace;font-size:1.7rem;font-weight:900;line-height:1.3;margin-bottom:16px;}
+.article-hero h1 span{color:#7dd3f8;}
+.article-meta{display:flex;align-items:center;justify-content:center;gap:24px;font-size:0.85rem;color:rgba(255,255,255,0.65);margin-top:20px;flex-wrap:wrap;}
+.article-meta span{display:flex;align-items:center;gap:6px;}
+
+/* CONTENT */
+.article-body{padding:56px 0 80px;}
+.article-intro{font-size:1.05rem;color:var(--text);line-height:1.95;margin-bottom:48px;padding:24px 28px;background:var(--white);border-radius:8px;border-right:4px solid var(--cyan);font-weight:500;}
+
+/* MISTAKE CARD */
+.mistake{background:var(--white);border:2px solid var(--border);border-radius:10px;padding:32px 28px;margin-bottom:28px;transition:border-color 0.3s;}
+.mistake:hover{border-color:var(--cyan);}
+.mistake-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+.mistake-num{font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:900;color:var(--white);background:var(--cyan);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:1px;}
+.mistake-icon{font-size:1.8rem;flex-shrink:0;}
+.mistake-title{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:800;color:var(--heading);line-height:1.3;}
+.mistake-body{font-size:0.92rem;color:var(--text);line-height:1.85;font-weight:500;}
+.mistake-body p{margin-bottom:12px;}
+.tip-box{background:rgba(0,136,106,0.07);border:1px solid rgba(0,136,106,0.25);border-radius:6px;padding:14px 18px;margin-top:14px;}
+.tip-box strong{color:var(--teal);font-size:0.85rem;display:block;margin-bottom:4px;font-family:'Orbitron',monospace;letter-spacing:1px;}
+.tip-box p{font-size:0.87rem;color:var(--text);line-height:1.7;margin:0;}
+
+/* SUMMARY */
+.summary-box{background:linear-gradient(135deg,#0a1e2e,#1a3a52);border-radius:10px;padding:36px 32px;margin-top:48px;color:#fff;text-align:center;}
+.summary-box h3{font-family:'Orbitron',monospace;font-size:1rem;font-weight:800;margin-bottom:12px;color:#7dd3f8;}
+.summary-box p{font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:20px;}
+.summary-box a{display:inline-block;background:var(--cyan);color:#fff;padding:12px 28px;border-radius:4px;font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.summary-box a:hover{background:#003f5e;}
+
+/* BACK */
+.back-section{text-align:center;margin-top:48px;}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:700;font-family:'Orbitron',monospace;font-size:0.82rem;letter-spacing:1px;}
+.back-link:hover{text-decoration:underline;}
+
+footer{background:var(--heading);color:rgba(255,255,255,0.6);text-align:center;padding:28px;font-size:0.85rem;}
+footer a{color:#7dd3f8;}
+
+@media(max-width:600px){
+  .nav-inner,.container{padding-right:16px;padding-left:16px;}
+  .article-hero{padding:90px 16px 40px;}
+  .article-hero h1{font-size:1.25rem;}
+  .mistake{padding:22px 18px;}
+  .summary-box{padding:24px 18px;}
+}
+
+.section-h{font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:800;color:var(--heading);letter-spacing:2px;text-transform:uppercase;margin:48px 0 20px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.warn-box{background:rgba(139,0,0,0.05);border:2px solid rgba(139,0,0,0.2);border-radius:8px;padding:18px 22px;margin:24px 0;}
+.warn-box strong{color:#8b0000;display:block;margin-bottom:6px;font-size:0.88rem;}
+.warn-box p,.warn-box li{font-size:0.88rem;color:var(--text);line-height:1.8;}
+.warn-box ul{list-style:none;padding:0;margin:0;}
+.note-box{background:rgba(0,95,138,0.06);border:2px solid rgba(0,95,138,0.2);border-radius:8px;padding:16px 22px;margin:0 0 32px;}
+.note-box p{font-size:0.85rem;color:var(--text);line-height:1.8;margin:0;}
+.check-list{list-style:none;margin:0 0 24px;padding:0;}
+.check-list li{background:var(--white);border:2px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px;font-size:0.9rem;color:var(--text);line-height:1.75;}
+.mistake-body ul{margin:8px 0 4px;padding-right:20px;}
+.mistake-body ul li{margin-bottom:4px;}
+.code-box{direction:ltr;text-align:left;background:#0a1e2e;color:#a8e0ff;font-family:'Courier New',monospace;font-size:0.82rem;line-height:1.7;border-radius:6px;padding:12px 16px;margin:10px 0;overflow-x:auto;word-break:break-all;}
+.sources-box{background:var(--white);border:2px solid var(--border);border-radius:8px;padding:18px 22px;margin-top:32px;}
+.sources-box strong{font-size:0.85rem;color:var(--heading);display:block;margin-bottom:8px;}
+.sources-box ul{list-style:none;padding:0;margin:0;}
+.sources-box li{font-size:0.84rem;line-height:1.9;}
+.sources-box a{color:var(--cyan);font-weight:600;text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt=""><em class="lw">Mor<span>Of</span>Sec</em></a>
+    <div class="nav-actions">
+      <a href="articles.html" class="nav-back">&#8592; כל המאמרים</a>
+      <a href="index.html#contact" class="nav-contact">צור קשר</a>
+    </div>
+  </div>
+</nav>
+
+<section class="article-hero">
+  <div class="container">
+    <div class="article-tag">רגולציה</div>
+    <h1>תיקון 13 <span>לחוק הגנת הפרטיות</span> — מה עורכי דין ועסקים צריכים לדעת</h1>
+    <div class="article-meta">
+      <span>✍️ אופיר שמשון</span>
+      <span>📅 דצמבר 2026</span>
+      <span>⏱️ קריאה של 8 דקות</span>
+    </div>
+  </div>
+</section>
+
+<section class="article-body">
+  <div class="container">
+    <div class="article-intro">
+      ב-14 באוגוסט 2025 נכנס לתוקף תיקון 13 לחוק הגנת הפרטיות, אחד השינויים הגדולים בחוק מזה שנים. הוא מרחיב את ההגדרות, מוסיף חובות ומחזק בצורה משמעותית את סמכויות האכיפה של הרשות להגנת הפרטיות. המדריך מסביר בשפה פשוטה מה השתנה ומה כדאי לעשות במשרד עורכי דין או בעסק קטן.
+    </div>
+    <div class="note-box"><p>⚖️ <strong>חשוב:</strong> המאמר הוא מידע כללי בלבד ואינו ייעוץ משפטי. הוא מבוסס על מקורות ציבוריים נכון לדצמבר 2026, והדין והנחיות הרשות עשויים להשתנות. להחלטות משפטיות יש להיוועץ בעורך דין המתמחה בפרטיות.</p></div>
+    <h2 class="section-h">מה השתנה בקצרה</h2>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">01</div>
+        <div class="mistake-icon">🧾</div>
+        <div class="mistake-title">הגדרה רחבה יותר של "מידע אישי"</div>
+      </div>
+      <div class="mistake-body">
+        <p>מידע אישי הוא כל נתון שקשור לאדם מזוהה או לאדם שניתן לזהות, גם בעקיפין ובמאמץ סביר: שם, מספר זהות, מזהה ביומטרי, נתוני מיקום ועוד. גם המושג "שימוש" הוחלף ב"עיבוד", והוא כולל כל פעולה במידע: איסוף, שמירה, העתקה, עיון, גילוי והעברה.</p>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">02</div>
+        <div class="mistake-icon">🩺</div>
+        <div class="mistake-title">מידע בעל רגישות מיוחדת</div>
+      </div>
+      <div class="mistake-body">
+        <p>רשימה סגורה בחוק, שכוללת בין היתר חיי משפחה ונטייה מינית, מצב בריאותי ומידע גנטי, מוצא, עבר פלילי, דעות פוליטיות ומזהים ביומטריים מסוימים. משרד שמטפל בתיקי משפחה, רפואה או פלילי מחזיק לא מעט מידע כזה.</p>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">03</div>
+        <div class="mistake-icon">📣</div>
+        <div class="mistake-title">חובת הודעה בעת איסוף מידע</div>
+      </div>
+      <div class="mistake-body">
+        <p>מי שמבקש מידע אישי צריך לומר אם חובה למסור אותו או שזה מרצון ומה התוצאה של סירוב, לאיזו מטרה נאסף המידע, מי בעל השליטה בו, למי יימסר, ומהן זכויות העיון והתיקון.</p>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">04</div>
+        <div class="mistake-icon">🗃️</div>
+        <div class="mistake-title">רישום מאגרים והודעה לרשות</div>
+      </div>
+      <div class="mistake-body">
+        <p>חובת הרישום מצומצמת עכשיו לגופים ציבוריים (למעט מאגרי עובדים בלבד) ולסוחרי מידע, כלומר מאגרים של יותר מ-10,000 אנשים שנועדו להעברת מידע בתמורה. גוף שמחזיק מידע רגיש על יותר מ-<strong>100,000</strong> אנשים חייב להודיע לרשות תוך 30 ימים. רוב המשרדים והעסקים הקטנים אינם נכנסים לאף אחת מהקבוצות.</p>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">05</div>
+        <div class="mistake-icon">🧑‍💼</div>
+        <div class="mistake-title">ממונה הגנת הפרטיות</div>
+      </div>
+      <div class="mistake-body">
+        <p>חובה למנות ממונה חלה על גופים ציבוריים, סוחרי מידע, גופים שעיקר פעילותם ניטור שיטתי של אנשים בהיקף נרחב, וגופים שעיקר פעילותם עיבוד מידע רגיש בהיקף נרחב, כמו בנקים, חברות ביטוח, בתי חולים וקופות חולים. אין סף מספרי, והבחינה נעשית לכל מקרה לגופו.</p><p>משרד קטן בדרך כלל אינו חייב. משרד שמתמחה בתחום עתיר מידע רגיש בהיקף גדול ראוי שיבדוק את עצמו.</p>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">06</div>
+        <div class="mistake-icon">⚖️</div>
+        <div class="mistake-title">אכיפה, קנסות ותביעות</div>
+      </div>
+      <div class="mistake-body">
+        <ul><li><strong>קנסות מנהליים:</strong> על הפרות של תקנות אבטחת המידע הסכומים נעים בין אלפי שקלים לעד 640,000 ₪, לפי רמת האבטחה וגודל המאגר.</li><li><strong>אי-דיווח על אירוע אבטחה חמור:</strong> 80,000 ₪ (רמת אבטחה בינונית), 320,000 ₪ (גבוהה), ועד 640,000 ₪ במאגר של יותר ממיליון איש.</li><li><strong>פיצוי ללא הוכחת נזק:</strong> בית משפט רשאי לפסוק עד 10,000 ₪ לתובע.</li><li><strong>התיישנות:</strong> הוארכה משנתיים לשבע שנים, על עילות שנוצרו אחרי 14.8.2025.</li></ul><p>הסכומים צמודים למדד ומתעדכנים מדי שנה, ויש בחוק מנגנוני הפחתה והחמרה.</p>
+      </div>
+    </div>
+<h2 class="section-h">מה זה אומר למשרד עורכי דין</h2>
+    <ul class="check-list">
+      <li>📁 <strong>תיקי לקוחות כוללים לעיתים קרובות מידע רגיש</strong> כמו בריאות, משפחה ועבר פלילי. מידע כזה מחייב רמת אבטחה גבוהה יותר.</li>
+      <li>🤐 <strong>חובת הסודיות המקצועית היא חובה נפרדת.</strong> במקביל חלות חובות אבטחת המידע לפי דיני הפרטיות, ואחת אינה מחליפה את השנייה.</li>
+      <li>☁️ <strong>ספקי IT, ענן ותוכנה:</strong> גורם חיצוני שמעבד מידע מטעמכם נחשב "מחזיק", והוא רשאי לעבד אותו רק למטרות שאישרתם. כדאי להסדיר זאת בחוזה בכתב.</li>
+      <li>💬 <strong>מיילים, וואטסאפ ומחשבים ניידים הם "עיבוד" לכל דבר.</strong> גם הם נכללים באחריות לאבטחה.</li>
+    </ul>
+<h2 class="section-h">מה כדאי לעשות עכשיו</h2>
+    <ul class="check-list">
+      <li>🗺️ <strong>מפו איזה מידע יש לכם ואיפה:</strong> שרת, מחשבים, ענן, מיילים, טלפונים.</li>
+      <li>🧹 <strong>אספו ושמרו רק מה שנחוץ,</strong> ומחקו מידע ישן שאין סיבה להחזיק.</li>
+      <li>🔐 <strong>הגבילו גישה לפי תפקיד,</strong> והפעילו אימות דו-שלבי בכל מערכת. ראו את <a href="article-passwords.html" style="color:var(--cyan);font-weight:700;">המדריך לסיסמאות ולאימות</a>.</li>
+      <li>💻 <strong>הצפינו מחשבים ניידים וטלפונים,</strong> ועדכנו תוכנות באופן שוטף.</li>
+      <li>🗄️ <strong>גבו נכון ובדקו שחזור.</strong> ראו <a href="article-backups.html" style="color:var(--cyan);font-weight:700;">המדריך המלא לגיבויים</a>.</li>
+      <li>📝 <strong>כתבו נוהל אבטחה ומסמך הגדרות למאגר.</strong> תקנות אבטחת המידע מ-2017 דורשות זאת ממי שמחזיק מאגר מידע.</li>
+      <li>🤝 <strong>הסדירו בחוזה את היחסים עם ספקים</strong> שנחשפים למידע.</li>
+      <li>🎓 <strong>הדריכו את העובדים,</strong> כי רוב האירועים מתחילים בטעות אנוש.</li>
+    </ul>
+<h2 class="section-h">אירוע אבטחה: מתי מדווחים לרשות</h2>
+<p style="font-size:0.92rem;line-height:1.9;margin-bottom:16px;">לפי אתר הרשות להגנת הפרטיות, <strong>אירוע אבטחה חמור</strong> במאגר ברמת אבטחה בינונית הוא שימוש ללא הרשאה (כולל גילוי, העתקה או העברה) בחלק מהותי מהמאגר, או פגיעה בשלמות המידע. האתר מבהיר שהצפנת מידע ומניעת גישה אליו נחשבות פגיעה בשלמות, כלומר גם <strong>תקיפת כופרה</strong> עלולה להיכלל. במאגר ברמת אבטחה גבוהה, די בכניסה לא מורשית למערכות כדי שתידרש הודעה. אתר הרשות לא מציין מועד מוגדר לדיווח, ולכן מי שנפגע צריך לפעול מהר ולהיוועץ בעורך דין. לפרטים על תגובה ראשונית ראו <a href="article-ransomware.html" style="color:var(--cyan);font-weight:700;">המדריך לטיפול בכופרה</a>.</p>
+<div class="tip-box"><strong>✅ התחילו בבדיקה אחת פשוטה</strong><p>שאלו את עצמכם: אם מחר המחשב של אחד העובדים ייגנב או יוצפן, איזה מידע על לקוחות ייחשף, ומה נעשה? אם התשובה לא ברורה, זה המקום להתחיל בו.</p></div>
+    <div class="sources-box"><strong>מקורות לקריאה נוספת</strong><ul><li><a href="https://www.loc.gov/item/global-legal-monitor/2025-11-17/israel-amendment-to-privacy-protection-law-goes-into-effect/" target="_blank" rel="noopener noreferrer">ספריית הקונגרס: Israel, Amendment to Privacy Protection Law Goes Into Effect</a></li><li><a href="https://www.gov.il/he/service/notice-obligation" target="_blank" rel="noopener noreferrer">gov.il: חובת הודעה לרשות להגנת הפרטיות על מאגר מידע</a></li><li><a href="https://www.gov.il/he/service/report-of-data-breach" target="_blank" rel="noopener noreferrer">gov.il: דיווח על אירוע אבטחה חמור במאגר מידע</a></li><li><a href="https://en.globes.co.il/en/article-businesses-face-heavy-penalties-for-cybersecurity-lapses-1001517426" target="_blank" rel="noopener noreferrer">גלובס: Businesses face heavy penalties for cybersecurity lapses</a></li><li><a href="https://www.nblaw.com/SpecialProjects/Privacy/Amendment13.pdf" target="_blank" rel="noopener noreferrer">מדריך תיקון 13 של משרד נשיץ ברנדס עמיר (PDF)</a></li></ul></div>
+
+    <div class="summary-box">
+      <h3>צריכים לוודא שהצד הטכנולוגי במשרד מוגן?</h3>
+      <p>MorOfSec מסייעת בצד הטכנולוגי: מיפוי מידע, הקשחת מערכות, אימות דו-שלבי, גיבוי והדרכת עובדים. את הצד המשפטי יש להסדיר עם עורך דין.</p>
+      <a href="index.html#contact">צור קשר לייעוץ</a>
+    </div>
+
+    <div class="back-section">
+      <a href="articles.html" class="back-link">&#8592; חזרה לכל המאמרים</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 MorOfSec | <a href="mailto:morofsec74@gmail.com">morofsec74@gmail.com</a> | <a href="tel:+972584577520">058-457-7520</a></p>
+</footer>
+</body>
+</html>

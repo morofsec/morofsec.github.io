@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הונאות ב-WhatsApp וב-SMS | MorOfSec</title>
+<meta name="description" content="איך מזהים הונאות בוואטסאפ ו-SMS: "אמא החלפתי מספר", חבילה מזויפת, בקשת קוד אימות והשקעות. מה לעשות אם כבר נפלתם. מאת אופיר שמשון, MorOfSec">
+<meta name="keywords" content="הונאות וואטסאפ, הונאת SMS, חבילה מזויפת, קוד אימות, אמא החלפתי מספר, פישינג בהודעות, 119">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://morofsec.com/article-whatsapp-sms-scams.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#f0f4f8;--bg2:#e8edf3;--white:#fff;--heading:#0a1e2e;--text:#1a3040;--muted:#2d5068;--cyan:#005f8a;--teal:#00886a;--border:#d0dce8;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Heebo',sans-serif;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+nav{position:fixed;top:0;width:100%;z-index:100;padding:18px 0;backdrop-filter:blur(20px);border-bottom:1px solid var(--border);background:rgba(240,244,248,0.95);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 40px;}
+.nav-logo{font-family:'Orbitron',monospace;font-size:1.4rem;font-weight:900;color:var(--heading);letter-spacing:2px;display:flex;align-items:center;gap:10px;}
+.nav-logo img{width:36px;height:36px;object-fit:cover;border-radius:50%;border:2px solid var(--cyan);}
+.nav-logo span{color:var(--cyan);}
+.nav-back{display:flex;align-items:center;gap:8px;color:var(--cyan);font-weight:600;font-size:0.9rem;}
+.nav-back:hover{text-decoration:underline;}
+.nav-actions{display:flex;align-items:center;gap:20px;}
+.nav-contact{background:var(--cyan);color:#fff !important;padding:8px 18px;border-radius:4px;font-weight:700;font-size:0.85rem;white-space:nowrap;}
+.nav-contact:hover{background:#003f5e;}
+.nav-back{white-space:nowrap;}
+@media(max-width:600px){.nav-actions{gap:12px;}.nav-back{font-size:0.78rem;}.nav-contact{padding:7px 12px;font-size:0.78rem;}.nav-logo{font-size:1.05rem;letter-spacing:1px;gap:8px;}}
+.container{max-width:860px;margin:0 auto;padding:0 40px;}
+
+/* HERO */
+.article-hero{padding:110px 0 50px;background:linear-gradient(135deg,#0a1e2e,#1a3a52);color:#fff;text-align:center;}
+.article-tag{display:inline-block;background:rgba(0,95,138,0.4);color:#7dd3f8;font-size:0.72rem;font-weight:700;letter-spacing:3px;padding:5px 14px;border-radius:20px;font-family:'Orbitron',monospace;text-transform:uppercase;margin-bottom:20px;}
+.article-hero h1{font-family:'Orbitron',monospace;font-size:1.7rem;font-weight:900;line-height:1.3;margin-bottom:16px;}
+.article-hero h1 span{color:#7dd3f8;}
+.article-meta{display:flex;align-items:center;justify-content:center;gap:24px;font-size:0.85rem;color:rgba(255,255,255,0.65);margin-top:20px;flex-wrap:wrap;}
+.article-meta span{display:flex;align-items:center;gap:6px;}
+
+/* CONTENT */
+.article-body{padding:56px 0 80px;}
+.article-intro{font-size:1.05rem;color:var(--text);line-height:1.95;margin-bottom:48px;padding:24px 28px;background:var(--white);border-radius:8px;border-right:4px solid var(--cyan);font-weight:500;}
+
+/* MISTAKE CARD */
+.mistake{background:var(--white);border:2px solid var(--border);border-radius:10px;padding:32px 28px;margin-bottom:28px;transition:border-color 0.3s;}
+.mistake:hover{border-color:var(--cyan);}
+.mistake-header{display:flex;align-items:flex-start;gap:16px;margin-bottom:16px;}
+.mistake-num{font-family:'Orbitron',monospace;font-size:0.7rem;font-weight:900;color:var(--white);background:var(--cyan);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:1px;}
+.mistake-icon{font-size:1.8rem;flex-shrink:0;}
+.mistake-title{font-family:'Orbitron',monospace;font-size:0.9rem;font-weight:800;color:var(--heading);line-height:1.3;}
+.mistake-body{font-size:0.92rem;color:var(--text);line-height:1.85;font-weight:500;}
+.mistake-body p{margin-bottom:12px;}
+.tip-box{background:rgba(0,136,106,0.07);border:1px solid rgba(0,136,106,0.25);border-radius:6px;padding:14px 18px;margin-top:14px;}
+.tip-box strong{color:var(--teal);font-size:0.85rem;display:block;margin-bottom:4px;font-family:'Orbitron',monospace;letter-spacing:1px;}
+.tip-box p{font-size:0.87rem;color:var(--text);line-height:1.7;margin:0;}
+
+/* SUMMARY */
+.summary-box{background:linear-gradient(135deg,#0a1e2e,#1a3a52);border-radius:10px;padding:36px 32px;margin-top:48px;color:#fff;text-align:center;}
+.summary-box h3{font-family:'Orbitron',monospace;font-size:1rem;font-weight:800;margin-bottom:12px;color:#7dd3f8;}
+.summary-box p{font-size:0.92rem;color:rgba(255,255,255,0.8);line-height:1.8;margin-bottom:20px;}
+.summary-box a{display:inline-block;background:var(--cyan);color:#fff;padding:12px 28px;border-radius:4px;font-family:'Orbitron',monospace;font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+.summary-box a:hover{background:#003f5e;}
+
+/* BACK */
+.back-section{text-align:center;margin-top:48px;}
+.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-weight:700;font-family:'Orbitron',monospace;font-size:0.82rem;letter-spacing:1px;}
+.back-link:hover{text-decoration:underline;}
+
+footer{background:var(--heading);color:rgba(255,255,255,0.6);text-align:center;padding:28px;font-size:0.85rem;}
+footer a{color:#7dd3f8;}
+
+@media(max-width:600px){
+  .nav-inner,.container{padding-right:16px;padding-left:16px;}
+  .article-hero{padding:90px 16px 40px;}
+  .article-hero h1{font-size:1.25rem;}
+  .mistake{padding:22px 18px;}
+  .summary-box{padding:24px 18px;}
+}
+
+.section-h{font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:800;color:var(--heading);letter-spacing:2px;text-transform:uppercase;margin:48px 0 20px;padding-bottom:10px;border-bottom:2px solid var(--border);}
+.warn-box{background:rgba(139,0,0,0.05);border:2px solid rgba(139,0,0,0.2);border-radius:8px;padding:18px 22px;margin:24px 0;}
+.warn-box strong{color:#8b0000;display:block;margin-bottom:6px;font-size:0.88rem;}
+.warn-box p,.warn-box li{font-size:0.88rem;color:var(--text);line-height:1.8;}
+.warn-box ul{list-style:none;padding:0;margin:0;}
+.check-list{list-style:none;margin:0 0 24px;padding:0;}
+.check-list li{background:var(--white);border:2px solid var(--border);border-radius:8px;padding:14px 18px;margin-bottom:10px;font-size:0.9rem;color:var(--text);line-height:1.75;}
+.mistake-body ul{margin:8px 0 4px;padding-right:20px;}
+.mistake-body ul li{margin-bottom:4px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="images/logo.jpg" alt="">Mor<span>Of</span>Sec</a>
+    <div class="nav-actions">
+      <a href="articles.html" class="nav-back">&#8592; כל המאמרים</a>
+      <a href="index.html#contact" class="nav-contact">צור קשר</a>
+    </div>
+  </div>
+</nav>
+
+<section class="article-hero">
+  <div class="container">
+    <div class="article-tag">הונאות</div>
+    <h1>הונאות ב-<span>WhatsApp ו-SMS</span> — איך לזהות ולהתגונן</h1>
+    <div class="article-meta">
+      <span>✍️ אופיר שמשון</span>
+      <span>📅 דצמבר 2026</span>
+      <span>⏱️ קריאה של 5 דקות</span>
+    </div>
+  </div>
+</section>
+
+<section class="article-body">
+  <div class="container">
+    <div class="article-intro">
+      הודעה אחת בטלפון יכולה לרוקן חשבון בנק. ההונאות מגיעות בהודעות SMS ובוואטסאפ, ופוגעות בכל גיל: הורים, סבים, צעירים ובעלי עסקים. הן נראות אמינות, ותמיד מנסות להלחיץ אותך לפעול מהר. כך מזהים אותן ומה עושים אם כבר נפלתם.
+    </div>
+<h2 class="section-h">ההונאות הנפוצות ביותר</h2>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">01</div>
+        <div class="mistake-icon">👨‍👩‍👧</div>
+        <div class="mistake-title">"אמא, אבא, החלפתי מספר"</div>
+      </div>
+      <div class="mistake-body">
+        <p>הודעה ממספר לא מוכר שנפתחת ב"היי אמא, זה אני, הטלפון נפל והחלפתי מספר", ומיד מבקשת העברה דחופה או תשלום. התוקף משתמש בתמונת פרופיל מזויפת ובלחץ של זמן.</p><div class="tip-box"><strong>✅ מה עושים</strong><p>מתקשרים למספר הישן שהכרת או לבן המשפחה ישירות. אל תעבירו כסף לפני אימות בשיחת קול או בשיחת וידאו.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">02</div>
+        <div class="mistake-icon">📦</div>
+        <div class="mistake-title">SMS על חבילה או שליח</div>
+      </div>
+      <div class="mistake-body">
+        <p>הודעה שמתחזה לדואר, לחברת שליחויות או לחנות ומבקשת תשלום סמלי כדי לשחרר חבילה. הקישור מוביל לדף מזויף שגונב פרטי אשראי.</p><div class="tip-box"><strong>✅ מה עושים</strong><p>אל תלחצו על הקישור. היכנסו לאתר החברה בהקלדת הכתובת ידנית, או לאפליקציה הרשמית, ובדקו שם אם יש חבילה.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">03</div>
+        <div class="mistake-icon">🏦</div>
+        <div class="mistake-title">"הודעה מהבנק" או מחברת האשראי</div>
+      </div>
+      <div class="mistake-body">
+        <p>הודעה על חיוב חשוד, כרטיס חסום או חשבון שיוקפא, עם קישור "לאימות". אחרי הקישור מגיע דף שמבקש סיסמה וקוד שמגיע ב-SMS.</p><div class="tip-box"><strong>✅ מה עושים</strong><p>פותחים את אפליקציית הבנק בעצמכם ולא דרך הקישור. הבנק לא יבקש מכם סיסמה או קוד אימות בהודעה או בשיחה.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">04</div>
+        <div class="mistake-icon">🔢</div>
+        <div class="mistake-title">בקשה לקוד אימות</div>
+      </div>
+      <div class="mistake-body">
+        <p>הודעה מחבר או מחברה שאומרת "שלחתי לך קוד בטעות, תעביר לי אותו". בפועל הקוד הוא מפתח לחשבון ה-WhatsApp שלך. מי שמקבל אותו משתלט על החשבון ופונה לאנשי הקשר שלך בבקשות כסף.</p><div class="tip-box"><strong>✅ מה עושים</strong><p>לעולם לא משתפים קוד אימות עם אף אחד. מפעילים בוואטסאפ אימות דו-שלבי: הגדרות ← חשבון ← אימות דו-שלבי.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">05</div>
+        <div class="mistake-icon">💸</div>
+        <div class="mistake-title">השקעות, "עבודה מהבית" וקבוצות רווח מהיר</div>
+      </div>
+      <div class="mistake-body">
+        <p>הוספה לקבוצה עם "מומחים" ו"משקיעים מרוויחים", או הצעה לעבודה קלה שמשלמת יפה. בשלב מסוים מבקשים הפקדה או "תשלום סמלי". הבטחה לרווח מהיר וקל היא סימן אזהרה.</p><div class="tip-box"><strong>✅ מה עושים</strong><p>יוצאים מהקבוצה, חוסמים ומדווחים. אל תעבירו כסף ואל תתקינו אפליקציות שהם שולחים.</p></div>
+      </div>
+    </div>
+
+    <div class="mistake">
+      <div class="mistake-header">
+        <div class="mistake-num">06</div>
+        <div class="mistake-icon">🛒</div>
+        <div class="mistake-title">קונה או מוכר שמבקש לעבור לערוץ אחר</div>
+      </div>
+      <div class="mistake-body">
+        <p>במכירה באתרי יד שנייה, "קונה" שולח קישור כדי "לקבל תשלום", או מבקש לסגור את העסקה מחוץ לאתר. הקישור גונב פרטי כרטיס.</p><div class="tip-box"><strong>✅ מה עושים</strong><p>לא מזינים פרטי אשראי כדי לקבל כסף, ולא יוצאים מהפלטפורמה. תשלום מתקבל בלי למסור פרטי כרטיס.</p></div>
+      </div>
+    </div>
+<h2 class="section-h">5 כללי הזהב</h2>
+    <ul class="check-list">
+      <li>⏸️ <strong>עוצרים עשר שניות.</strong> כל הונאה בנויה על לחץ ודחיפות. הודעה שדורשת פעולה מיידית ראויה לחשד.</li>
+      <li>📞 <strong>מאמתים בערוץ אחר.</strong> מתקשרים למספר שאתם מכירים, ולא למספר שמופיע בהודעה.</li>
+      <li>🔢 <strong>לא משתפים קודים וסיסמאות</strong> עם אף אחד, גם אם נשמע מוכר.</li>
+      <li>🌐 <strong>לא לוחצים על קישורים בהודעות.</strong> נכנסים לאתר או לאפליקציה הרשמיים בעצמכם.</li>
+      <li>🔐 <strong>מילת קוד משפחתית.</strong> מגדירים מילה שרק המשפחה מכירה, ושואלים אותה כשמגיעה בקשה דחופה לכסף.</li>
+    </ul>
+<h2 class="section-h">אם כבר לחצת, שילמת או מסרת קוד</h2>
+    <div class="warn-box">
+      <strong>🚨 פועלים מהר, כל דקה חשובה</strong>
+      <ul>
+        <li>📞 מתקשרים מיד לבנק או לחברת האשראי: חוסמים את הכרטיס ומנסים לעצור את ההעברה.</li>
+        <li>🔑 מחליפים סיסמאות לחשבונות החשובים, ובראשם הדואר האלקטרוני והבנק.</li>
+        <li>💬 חשבון וואטסאפ שהשתלטו עליו: מתקינים מחדש את האפליקציה ונרשמים עם המספר שלכם כדי להחזיר שליטה. מזהירים את אנשי הקשר.</li>
+        <li>👮 מדווחים למשטרה ולקו הסיוע של מערך הסייבר הלאומי <strong>119</strong>, ומשמרים צילומי מסך של ההודעות.</li>
+      </ul>
+    </div>
+<div class="tip-box"><strong>✅ הגדרה קטנה שחוסכת הרבה</strong><p>בוואטסאפ: הגדרות ← פרטיות ← קבוצות ← "אנשי הקשר שלי" כדי שזרים לא יוסיפו אתכם לקבוצות הונאה. ובהגדרות שיחות, אפשר להשתיק שיחות ממספרים לא מוכרים.</p></div>
+    <div class="summary-box">
+      <h3>רוצה להדריך את המשפחה או את הצוות בעסק?</h3>
+      <p>MorOfSec מציעה הדרכות קצרות ומעשיות לזיהוי הונאות בהודעות, שיחות והודעות פישינג, לאנשים פרטיים ולעסקים.</p>
+      <a href="index.html#contact">צור קשר לייעוץ</a>
+    </div>
+
+    <div class="back-section">
+      <a href="articles.html" class="back-link">&#8592; חזרה לכל המאמרים</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 MorOfSec | <a href="mailto:morofsec74@gmail.com">morofsec74@gmail.com</a> | <a href="tel:+972584577520">058-457-7520</a></p>
+</footer>
+</body>
+</html>
